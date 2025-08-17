@@ -1,20 +1,28 @@
 #include <Arduino.h>
 
-// put function declarations here:
-int myFunction(int, int);
+int printJSX();
+int printJSY();
 
 void setup() {
-  pinMode(LED_BUILTIN, OUTPUT);
+  Serial.begin(9600);
 }
 
 void loop() {
-  digitalWrite(LED_BUILTIN, HIGH);   // turn the LED on (HIGH is the voltage level)
-  delay(1000);                       // wait for a second
-  digitalWrite(LED_BUILTIN, LOW);    // turn the LED off by making the voltage LOW
-  delay(1000);                       // wait for a second
+  printJSX();
+  printJSY();
+  delay(100); // Delay for readability
 }
 
-// put function definitions here:
-int myFunction(int x, int y) {
-  return x + y;
+int printJSX() {
+  int JSX = analogRead(A0);
+  Serial.print("Joystick X Value: ");
+  Serial.println(JSX);
+  return JSX;
+}
+
+int printJSY() {
+  int JSY = analogRead(A1);
+  Serial.print("Joystick Y Value: ");
+  Serial.println(JSY);
+  return JSY;
 }
