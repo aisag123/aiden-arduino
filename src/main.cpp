@@ -1,28 +1,27 @@
 #include <Arduino.h>
+#include <Servo.h>        // Capital S - correct library name
 
-int printJSX();
-int printJSY();
+Servo myServo;
 
 void setup() {
   Serial.begin(9600);
+  myServo.attach(7);   // Attach servo to pin 7
 }
 
 void loop() {
-  printJSX();
-  printJSY();
-  delay(100); // Delay for readability
-}
-
-int printJSX() {
+  // Read joystick values inside the loop
   int JSX = analogRead(A0);
+  int JSY = analogRead(A1);
+
+  // Print the values
   Serial.print("Joystick X Value: ");
   Serial.println(JSX);
-  return JSX;
-}
-
-int printJSY() {
-  int JSY = analogRead(A1);
   Serial.print("Joystick Y Value: ");
   Serial.println(JSY);
-  return JSY;
+
+  // Map joystick X to servo angle
+  int servoAngle = map(JSX, 0, 1023, 0, 180);
+  myServo.write(servoAngle);
+
+  delay(100);
 }
